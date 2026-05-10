@@ -16,6 +16,9 @@
 [Dd]ebug/
 [Rr]elease/
 
+proj.win32/Debug.win32/
+proj.win32/Release.win32/
+
 *.dll
 *.lib
 *.exp
@@ -36,3 +39,4 @@
 # Windows
 Thumbs.db
 Desktop.ini
+.DS_Store
