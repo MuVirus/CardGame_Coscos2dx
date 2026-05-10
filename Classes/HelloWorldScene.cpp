@@ -25,6 +25,10 @@
 #include "HelloWorldScene.h"
 #include "SimpleAudioEngine.h"
 
+#include "Models/CardModel.h"
+#include "Models/CardZone.h"
+#include "Models/GameModel.h"
+
 USING_NS_CC;
 
 Scene* HelloWorld::createScene()
@@ -51,6 +55,8 @@ bool HelloWorld::init()
 
     auto visibleSize = Director::getInstance()->getVisibleSize();
     Vec2 origin = Director::getInstance()->getVisibleOrigin();
+    CCLOG("visible width = %d, height = %d", visibleSize.width, visibleSize.height);
+    CCLOG("origin x = %d, y = %d", origin.x, origin.y);
 
     /////////////////////////////
     // 2. add a menu item with "X" image, which is clicked to quit the program
@@ -83,29 +89,48 @@ bool HelloWorld::init()
     /////////////////////////////
     // 3. add your codes below...
 
-    // add a label shows "Hello World"
-    // create and initialize a label
+    // 添加背景
+    // 上: 170, 121, 66, 255
+    // 下: 148, 33, 146, 255
 
-    auto label = Label::createWithTTF("Hello World", "fonts/Marker Felt.ttf", 24);
-    if (label == nullptr)
-    {
-        problemLoading("'fonts/Marker Felt.ttf'");
-    }
-    else
-    {
-        // position the label on the center of the screen
-        label->setPosition(Vec2(origin.x + visibleSize.width/2,
-                                origin.y + visibleSize.height - label->getContentSize().height));
-
-        // add the label as a child to this layer
-        this->addChild(label, 1);
-    }
+    // 添加场景卡牌组
+    CardZone handZone;
+    CardZone topZone;
+    CardZone tableZone1;
+    CardZone tableZone2;
+    // 备用牌
+    handZone.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
+    handZone.appendCard(CardModel(CardSuit::HEART, CardPoint::ACE));
+    // 底牌
+    topZone.appendCard(CardModel(CardSuit::CLUB, CardPoint::FOUR));
+    // 主牌
+    tableZone1.appendCard(CardModel(CardSuit::CLUB, CardPoint::KING));
+    tableZone1.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
+    tableZone1.appendCard(CardModel(CardSuit::DIAMOND, CardPoint::THREE));
+    tableZone2.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
+    tableZone2.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
+    tableZone2.appendCard(CardModel(CardSuit::SPADE, CardPoint::TWO));
+    // 测试牌组顶牌点数与花色
+    CCLOG("handZone top: suit=%d point=%d",
+        static_cast<int>(handZone.getTopCard()->getSuit()),
+        static_cast<int>(handZone.getTopCard()->getPoint()));
+    CCLOG("topZone top: suit=%d point=%d",
+        static_cast<int>(topZone.getTopCard()->getSuit()),
+        static_cast<int>(topZone.getTopCard()->getPoint()));
+    CCLOG("tableZone1 top: suit=%d point=%d",
+        static_cast<int>(tableZone1.getTopCard()->getSuit()),
+        static_cast<int>(tableZone1.getTopCard()->getPoint()));
+    CCLOG("tableZone2 top: suit=%d point=%d",
+        static_cast<int>(tableZone2.getTopCard()->getSuit()),
+        static_cast<int>(tableZone2.getTopCard()->getPoint()));
+    // 牌差测试
+    CCLOG("tableZone1 3 and topZone 4 result : %s", topZone.getTopCard()->isAdjacentTo(*tableZone1.getTopCard()) ? "true" : "false");
 
     // add "HelloWorld" splash screen"
-    auto sprite = Sprite::create("HelloWorld.png");
+    auto sprite = Sprite::create("res/card_general.png");
     if (sprite == nullptr)
     {
-        problemLoading("'HelloWorld.png'");
+        problemLoading("'res/card_general.png'");
     }
     else
     {
@@ -115,6 +140,11 @@ bool HelloWorld::init()
         // add the sprite as a child to this layer
         this->addChild(sprite, 0);
     }
+
+    auto spriteNum = Sprite::create("res/number/big_black_2.png");
+    spriteNum->setPosition(Vec2(0, 0));
+    sprite->addChild(spriteNum);
+
     return true;
 }
 

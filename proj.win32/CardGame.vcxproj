@@ -14,6 +14,7 @@
     <ProjectGuid>{76A39BB2-9B84-4C65-98A5-654D86B86F2A}</ProjectGuid>
     <RootNamespace>test_win32</RootNamespace>
     <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
@@ -129,6 +130,7 @@ xcopy "$(ProjectDir)..\Resources" "$(OutDir)\Resources\" /D /E /I /F /Y
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <DisableSpecificWarnings>4267;4251;4244;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <AdditionalDependencies>libcurl.lib;%(AdditionalDependencies);$(_COCOS_LIB_WIN32_BEGIN);$(_COCOS_LIB_WIN32_END)</AdditionalDependencies>
@@ -152,11 +154,25 @@ xcopy "$(ProjectDir)..\Resources" "$(OutDir)\Resources\" /D /E /I /F /Y
   <ItemGroup>
     <ClCompile Include="..\Classes\AppDelegate.cpp" />
     <ClCompile Include="..\Classes\HelloWorldScene.cpp" />
+    <ClCompile Include="..\Classes\Models\CardModel.cpp" />
+    <ClCompile Include="..\Classes\Models\CardZone.cpp" />
+    <ClCompile Include="..\Classes\Models\GameModel.cpp" />
+    <ClCompile Include="..\Classes\Views\CardView.cpp" />
+    <ClCompile Include="..\Classes\Views\GameScene.cpp" />
+    <ClCompile Include="..\Classes\Views\ZoneView.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Classes\AppDelegate.h" />
+    <ClInclude Include="..\Classes\Common\Singleton.h" />
+    <ClInclude Include="..\Classes\Config\ImgLocationConfig.h" />
     <ClInclude Include="..\Classes\HelloWorldScene.h" />
+    <ClInclude Include="..\Classes\Models\CardModel.h" />
+    <ClInclude Include="..\Classes\Models\CardZone.h" />
+    <ClInclude Include="..\Classes\Models\GameModel.h" />
+    <ClInclude Include="..\Classes\Views\CardView.h" />
+    <ClInclude Include="..\Classes\Views\GameScene.h" />
+    <ClInclude Include="..\Classes\Views\ZoneView.h" />
     <ClInclude Include="main.h" />
   </ItemGroup>
   <ItemGroup>
