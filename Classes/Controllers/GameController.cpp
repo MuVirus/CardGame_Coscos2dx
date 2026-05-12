@@ -9,6 +9,12 @@ void GameController::init(GameModel* model) {
 }
 
 void GameController::onCardClicked(CardView* cardView, ZoneType fromZone) {
+	// 只有牌堆顶牌才能点击
+	CardZone* zone = cardView->getZone();
+	if (zone->getTopCard() != cardView->getModel()) {
+		return;
+	}
+	// 处理牌堆顶牌动作
 	switch (fromZone) {
 	case ZoneType::Hand:
 		CCLOG("Hand");

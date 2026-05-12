@@ -3,6 +3,7 @@
 #include "cocos2d.h"
 #include "Models/CardModel.h"
 #include "Models/CardZone.h"
+#include "Views/ZoneView.h"
 
 USING_NS_CC;
 
@@ -11,15 +12,20 @@ USING_NS_CC;
  */
 class CardView : public Node {
 public:
-	static CardView* create(CardSuit suit, CardPoint point, CardZone* zone);
-	bool init(CardSuit suit, CardPoint point, CardZone* zone);
+	static CardView* create(CardSuit suit, CardPoint point, CardZone* zone, CardModel* model);
+	bool init(CardSuit suit, CardPoint point, CardZone* zone, CardModel* model);
 	// 设置点击回调
 	using clickCallback = std::function<void(CardView*)>;
 	void setClickCb(const clickCallback& cb) { _clickCb = cb; }
 
 	CardZone* getZone() { return _zone; }
-	void  setZone(CardZone* zone) { if (zone) { _zone = zone; } }
+	void setZone(CardZone* zone) { if (zone) { _zone = zone; } }
+
+	CardModel* getModel() const { return _model; }
+	void setModel(CardModel* model) { if (model) { _model = model; } }
+
 private:
+	CardModel* _model;
 	CardZone* _zone;
 	Sprite* _cardGeneral;	// 卡牌背景
 	Sprite* _suit;			// 花色

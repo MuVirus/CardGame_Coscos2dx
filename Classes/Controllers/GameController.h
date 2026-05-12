@@ -35,6 +35,8 @@ private:
 	 * @param fromZone 卡牌的牌堆
 	 * @param toZone	要移动到的牌堆
 	 */
+	//void executeCardMove(CardView* cardView, CardZone* fromZone, CardZone* toZone);
+	//void executeCardMoveNoRecord(CardView* cardView, CardZone* fromZone, CardZone* toZone);
 	void executeCardMove(CardView* cardView, CardZone* fromZone, CardZone* toZone);
 	void executeCardMoveNoRecord(CardView* cardView, CardZone* fromZone, CardZone* toZone);
 private:

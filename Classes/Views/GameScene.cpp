@@ -116,14 +116,15 @@ void GameScene::generateUndoLabel() {
     _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, undoLabel);
 }
 
+// 加载CardView
 void GameScene::generateCardView(GameModel& model) {
     // Table Zone
     for(int i = 0; i < model.getTableZoneCount(); ++i) {
         CardZone& zone = model.getTableZone(i);
         CardSlot& slot = zone.getSlot();
         for (int j = 0; j < zone.size(); ++j) {
-            const CardModel* card = zone.getCardAt(j);
-            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone);
+            CardModel* card = zone.getCardAt(j);
+            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone, card);
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child
@@ -132,7 +133,7 @@ void GameScene::generateCardView(GameModel& model) {
             view->setClickCb([&](CardView* card) {
                 _cardController->onCardClicked(card, ZoneType::Table);
             });
-
+            // 放到数组中
             tableCards.push_back(view);
         }
     }
@@ -141,8 +142,8 @@ void GameScene::generateCardView(GameModel& model) {
         CardZone& zone = model.getHandZone();
         CardSlot& slot = zone.getSlot();
         for (int j = 0; j < zone.size(); ++j) {
-            const CardModel* card = zone.getCardAt(j);
-            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone);
+            CardModel* card = zone.getCardAt(j);
+            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone, card);
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child
@@ -160,8 +161,8 @@ void GameScene::generateCardView(GameModel& model) {
         CardZone& zone = model.getTopZone();
         CardSlot& slot = zone.getSlot();
         for (int j = 0; j < zone.size(); ++j) {
-            const CardModel* card = zone.getCardAt(j);
-            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone);
+            CardModel* card = zone.getCardAt(j);
+            CardView* view = CardView::create(card->getSuit(), card->getPoint(), &zone, card);
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child

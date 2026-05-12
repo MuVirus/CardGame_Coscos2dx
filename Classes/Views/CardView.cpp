@@ -1,9 +1,9 @@
 #include "CardView.h"
 #include "Config/ImgLocationConfig.h"
 
-CardView* CardView::create(CardSuit suit, CardPoint point, CardZone* zone) {
+CardView* CardView::create(CardSuit suit, CardPoint point, CardZone* zone, CardModel* model) {
 	auto pRet = new(std::nothrow) CardView();
-	if (pRet && zone && pRet->init(suit, point, zone)) {
+	if (pRet && zone && pRet->init(suit, point, zone, model)) {
 		pRet->autorelease();
 		return pRet;
 	}
@@ -11,8 +11,9 @@ CardView* CardView::create(CardSuit suit, CardPoint point, CardZone* zone) {
 	return nullptr;
 }
 
-bool CardView::init(CardSuit suit, CardPoint point, CardZone* zone) {
+bool CardView::init(CardSuit suit, CardPoint point, CardZone* zone, CardModel* model) {
 	_zone = zone;
+	_model = model;
 	// === 1¡¢´´½¨¿¨ÅÆÔªËØSprite
 	// ¿¨Æ¬±³¾°
 	_cardGeneral = Sprite::create(ImgLocationConfig::getCardGeneral());

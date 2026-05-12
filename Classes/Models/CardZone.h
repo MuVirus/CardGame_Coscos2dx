@@ -71,7 +71,7 @@ public:
 	 * @param index 
 	 * @return 
 	 */
-	const CardModel* getCardAt(int index) const { return cards.at(index).get(); }
+	CardModel* getCardAt(int index) const { return cards.at(index).get(); }
 
 	// ¿¨ÅÆ²Û²Ù×÷
 	void setSlot(const CardSlot& slot);
