@@ -53,11 +53,15 @@ void GameController::handleTableCardClick(CardView* cardView) {
 		return;
 	}
 
-	// 判断(桌面牌/主牌)与(底牌/顶牌)相差是不是1
-
 	// 获取双向的牌堆来源
 	CardZone* fromZone = cardView->getZone();
 	CardZone* toZone = &_model->getTopZone();
+
+	// 判断(桌面牌/主牌)与(底牌/顶牌)相差是不是1
+	if (!cardView->getModel()->isAdjacentTo(*toZone->getTopCard())) {
+		return;
+	}
+
 	// 执行移动操作(移动到顶牌堆)
 	executeCardMove(cardView, fromZone, toZone);
 
