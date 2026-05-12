@@ -12,9 +12,11 @@ MoveCardCommand::MoveCardCommand(CardView* card,
 }
 
 void MoveCardCommand::execute() {
+	// 获取fromZone的顶部卡牌(转移所有权)给removeCard
 	std::unique_ptr<CardModel> removeCard = this->_fromZone->removeTopCard();
+	// 向toZone添加removeCard(转移所有权)
 	this->_toZone->appendCard(std::move(removeCard));
-
+	// 卡牌移动动画
 	Singleton<CardController>::getInstance().moveCardTo(_card, _toPos, 0.3f);
 }
 

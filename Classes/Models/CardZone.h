@@ -80,6 +80,7 @@ public:
 
 	inline int size() const { return cards.size(); }
 	inline bool isEmpty() const { return cards.empty(); }
+	ZoneType type() const { return zoneType; }
 private:
 	ZoneType zoneType;
 	std::vector <std::unique_ptr< CardModel >> cards;	// 最后一张牌就是顶部的牌

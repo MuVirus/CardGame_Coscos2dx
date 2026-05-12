@@ -15,9 +15,12 @@ public:
 
 	CREATE_FUNC(GameScene);
 private:
+	void generateUndoLabel();
 	void generateCardView(GameModel& model);
 private:
 	GameModel model;
+	// 回退Label
+	Label* undoLabel;
 	// 卡牌视图 --- 不同区域的卡牌视图数组
 	std::vector<CardView*> tableCards;
 	std::vector<CardView*> handCards;

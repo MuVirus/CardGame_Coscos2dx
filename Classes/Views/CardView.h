@@ -18,6 +18,7 @@ public:
 	void setClickCb(const clickCallback& cb) { _clickCb = cb; }
 
 	CardZone* getZone() { return _zone; }
+	void  setZone(CardZone* zone) { if (zone) { _zone = zone; } }
 private:
 	CardZone* _zone;
 	Sprite* _cardGeneral;	// ¿¨ÅÆ±³¾°

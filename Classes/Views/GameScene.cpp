@@ -74,7 +74,46 @@ bool GameScene::init()
     // === 加载卡牌视图
     generateCardView(model);
 
+    // === 加载回退Label
+    generateUndoLabel();
+
     return true;
+}
+
+// 加载卡牌视图，并添加触摸监听器
+void GameScene::generateUndoLabel() {
+    undoLabel = Label::createWithSystemFont(u8"回退", "Microsoft YaHei", 45);
+    if (!undoLabel) {
+        CCLOG(u8"未创建成功回退标签! ");
+        return;
+    }
+    undoLabel->setPosition(930, 320);
+    undoLabel->setColor(Color3B(255, 255, 255));
+    this->addChild(undoLabel, 10);
+
+    // 添加触摸事件监听器
+    auto listener = EventListenerTouchOneByOne::create();
+    listener->setSwallowTouches(true);
+    // 触摸开始
+    listener->onTouchBegan = [this](Touch* touch, Event* event) {
+        Vec2 touchPos = touch->getLocation();
+        if (undoLabel->getBoundingBox().containsPoint(touchPos)) {
+            undoLabel->runAction(ScaleTo::create(0.1f, 1.1f));
+            return true;
+        }
+        return false;
+    };
+    // 触摸结束
+    listener->onTouchEnded = [this](Touch* touch, Event* event) {
+        Vec2 touchPos = touch->getLocation();
+        if (undoLabel->getBoundingBox().containsPoint(touchPos)) {
+            undoLabel->runAction(ScaleTo::create(0.1f, 1.0f));
+
+            // 触发回退操作
+            _gameController->onUndoClicked();
+        }
+    };
+    _eventDispatcher->addEventListenerWithSceneGraphPriority(listener, undoLabel);
 }
 
 void GameScene::generateCardView(GameModel& model) {

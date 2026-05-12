@@ -28,6 +28,9 @@
     <Filter Include="src\Commands">
       <UniqueIdentifier>{8228eb59-b427-47a5-ad33-55a39361b91b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Managers">
+      <UniqueIdentifier>{0cd79bf4-141a-4550-a5f7-5400689c0df4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -68,6 +71,9 @@
     </ClCompile>
     <ClCompile Include="..\Classes\Commands\MoveCardCommand.cpp">
       <Filter>src\Commands</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Classes\Managers\UndoManager.cpp">
+      <Filter>src\Managers</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -118,6 +124,9 @@
     </ClInclude>
     <ClInclude Include="..\Classes\Commands\MoveCardCommand.h">
       <Filter>src\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Managers\UndoManager.h">
+      <Filter>src\Managers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

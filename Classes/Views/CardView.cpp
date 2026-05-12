@@ -76,10 +76,10 @@ bool CardView::init(CardSuit suit, CardPoint point, CardZone* zone) {
 	};
 	// ´¥Ãþ½áÊø
 	listener->onTouchEnded = [this](Touch* touch, Event* event) {
+		// »Ö¸´Ëõ·Å
+		this->runAction(ScaleTo::create(0.1f, 1.0f));
 		Vec2 touchPos = touch->getLocation();
 		if (this->getBoundingBox().containsPoint(touchPos)) {
-			// »Ö¸´Ëõ·Å
-			this->runAction(ScaleTo::create(0.1f, 1.0f));
 			// ´¥·¢»Øµ÷
 			if (_clickCb) {
 				_clickCb(this);
