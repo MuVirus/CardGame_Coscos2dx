@@ -173,6 +173,7 @@ xcopy "$(ProjectDir)..\Resources" "$(OutDir)\Resources\" /D /E /I /F /Y
     <ClInclude Include="..\Classes\Commands\MoveCardCommand.h" />
     <ClInclude Include="..\Classes\Common\Singleton.h" />
     <ClInclude Include="..\Classes\Config\ImgLocationConfig.h" />
+    <ClInclude Include="..\Classes\Config\ZOrderConfig.h" />
     <ClInclude Include="..\Classes\Controllers\CardController.h" />
     <ClInclude Include="..\Classes\Controllers\GameController.h" />
     <ClInclude Include="..\Classes\HelloWorldScene.h" />

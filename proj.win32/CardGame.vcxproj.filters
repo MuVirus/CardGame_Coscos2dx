@@ -128,6 +128,9 @@
     <ClInclude Include="..\Classes\Managers\UndoManager.h">
       <Filter>src\Managers</Filter>
     </ClInclude>
+    <ClInclude Include="..\Classes\Config\ZOrderConfig.h">
+      <Filter>src\Config</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="game.rc">

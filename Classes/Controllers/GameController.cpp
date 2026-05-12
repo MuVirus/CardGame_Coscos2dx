@@ -2,6 +2,7 @@
 #include "CardController.h"
 #include "Commands/MoveCardCommand.h"
 #include "Common/Singleton.h"
+#include "Config/ZOrderConfig.h"
 
 void GameController::init(GameModel* model) {
 	_model = model;
@@ -79,6 +80,7 @@ void GameController::executeCardMove(CardView* cardView, CardZone* fromZone, Car
 	UndoRecord record{ cardView, fromZone, toZone };
 	_undoManager->push(record);
 	// === 再执行移动等动画
+	cardView->setZOrder(ZOrderConfig::cardZOrder(toZone->size() - 1));
 	// 将单张牌移动到牌堆顶部（卡牌槽处）
 	Singleton<CardController>::getInstance().moveCardTo(cardView, Vec2(toZone->getSlot().x, toZone->getSlot().y), 0.3f);
 	// 牌堆中牌的移动调整（策略）
@@ -94,6 +96,7 @@ void GameController::executeCardMoveNoRecord(CardView* cardView, CardZone* fromZ
 	// 2、更新牌组视图CardView的fromZone
 	cardView->setZone(toZone);
 	// === 再执行移动等动画
+	cardView->setZOrder(ZOrderConfig::cardZOrder(toZone->size() - 1));
 	// 将单张牌移动到牌堆顶部（卡牌槽处）
 	Singleton<CardController>::getInstance().moveCardTo(cardView, Vec2(toZone->getSlot().x, toZone->getSlot().y), 0.3f);
 	// 牌堆中牌的移动调整（策略）

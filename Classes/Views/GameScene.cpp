@@ -1,6 +1,7 @@
 #include "GameScene.h"
 #include "Views/BgView.h"
 #include "Common/Singleton.h"
+#include "Config/ZOrderConfig.h"
 
 USING_NS_CC;
 
@@ -89,7 +90,7 @@ void GameScene::generateUndoLabel() {
     }
     undoLabel->setPosition(930, 320);
     undoLabel->setColor(Color3B(255, 255, 255));
-    this->addChild(undoLabel, 10);
+    this->addChild(undoLabel, ZOrderConfig::UI_BASE);
 
     // 添加触摸事件监听器
     auto listener = EventListenerTouchOneByOne::create();
@@ -128,7 +129,7 @@ void GameScene::generateCardView(GameModel& model) {
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child
-            this->addChild(view);
+            this->addChild(view, ZOrderConfig::cardZOrder(j));
             // 绑定触摸回调函数
             view->setClickCb([&](CardView* card) {
                 _cardController->onCardClicked(card, ZoneType::Table);
@@ -147,7 +148,7 @@ void GameScene::generateCardView(GameModel& model) {
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child
-            this->addChild(view);
+            this->addChild(view, ZOrderConfig::cardZOrder(j));
             // 绑定触摸回调函数
             view->setClickCb([&](CardView* card) {
                 _cardController->onCardClicked(card, ZoneType::Hand);
@@ -166,7 +167,7 @@ void GameScene::generateCardView(GameModel& model) {
             // 设置位置
             view->setPosition(slot.calcX(zone.size() - j - 1), slot.calcY(zone.size() - j - 1));
             // 设置child
-            this->addChild(view);
+            this->addChild(view, ZOrderConfig::cardZOrder(j));
             // 绑定触摸回调函数
             view->setClickCb([&](CardView* card) {
                 _cardController->onCardClicked(card, ZoneType::Top);
