@@ -12,6 +12,7 @@ struct UndoRecord {
 	CardView* cardView;
 	CardZone* fromZone;
 	CardZone* toZone;
+	Vec2 pos;
 };
 
 /**

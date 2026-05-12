@@ -38,7 +38,7 @@ private:
 	//void executeCardMove(CardView* cardView, CardZone* fromZone, CardZone* toZone);
 	//void executeCardMoveNoRecord(CardView* cardView, CardZone* fromZone, CardZone* toZone);
 	void executeCardMove(CardView* cardView, CardZone* fromZone, CardZone* toZone);
-	void executeCardMoveNoRecord(CardView* cardView, CardZone* fromZone, CardZone* toZone);
+	void executeCardMoveNoRecord(CardView* cardView, CardZone* fromZone, CardZone* toZone, Vec2 pos);
 private:
 	GameModel* _model;
 	CardController* _cardCtrl;
