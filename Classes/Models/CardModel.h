@@ -1,6 +1,8 @@
 #ifndef  _CARD_MODEL_H_
 #define  _CARD_MODEL_H_
 
+#include <string>
+
 /**
  * @brief 卡牌花色枚举类型
  */
@@ -12,6 +14,7 @@ enum class CardSuit {
 	NONE
 };
 
+std::string getSuitStr(CardSuit suit);
 // 卡牌点数
 enum class CardPoint {
 	ACE = 1,

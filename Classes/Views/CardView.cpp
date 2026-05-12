@@ -1,9 +1,9 @@
 #include "CardView.h"
 #include "Config/ImgLocationConfig.h"
 
-CardView* CardView::create(CardSuit suit, CardPoint point) {
+CardView* CardView::create(CardSuit suit, CardPoint point, CardZone* zone) {
 	auto pRet = new(std::nothrow) CardView();
-	if (pRet && pRet->init(suit, point)) {
+	if (pRet && zone && pRet->init(suit, point, zone)) {
 		pRet->autorelease();
 		return pRet;
 	}
@@ -11,11 +11,13 @@ CardView* CardView::create(CardSuit suit, CardPoint point) {
 	return nullptr;
 }
 
-bool CardView::init(CardSuit suit, CardPoint point) {
+bool CardView::init(CardSuit suit, CardPoint point, CardZone* zone) {
+	_zone = zone;
+	// === 1、创建卡牌元素Sprite
 	// 卡片背景
 	_cardGeneral = Sprite::create(ImgLocationConfig::getCardGeneral());
 	if (_cardGeneral) {
-		_cardGeneral->setAnchorPoint(Vec2::ANCHOR_MIDDLE);	// 锚点设置为中心
+		_cardGeneral->setAnchorPoint(Vec2(0, 0));	// 锚点设置为中心
 		this->addChild(_cardGeneral);
 		this->setContentSize(_cardGeneral->getContentSize());
 	}
@@ -37,7 +39,7 @@ bool CardView::init(CardSuit suit, CardPoint point) {
 	// 大点数
 	_bigNum = Sprite::create(ImgLocationConfig::getBigNum(point, suit));
 	if (_bigNum) {
-		_bigNum->setAnchorPoint(Vec2::ANCHOR_MIDDLE);	// 锚点设置为中心
+		_bigNum->setAnchorPoint(Vec2::ANCHOR_MIDDLE);	// 锚点设置为0,0
 		_bigNum->setPosition(_bigNumPos);
 		this->addChild(_bigNum);
 	}
@@ -57,6 +59,35 @@ bool CardView::init(CardSuit suit, CardPoint point) {
 		return false;
 	}
 
+	// === 2、触摸事件监听器
+	// 添加触摸事件监听器
+	auto listener = EventListenerTouchOneByOne::create();
+	listener->setSwallowTouches(true);
+	// 触摸开始
+	listener->onTouchBegan = [this](Touch* touch, Event* event) {
+		Vec2 touchPos = touch->getLocation();
+		
+		if (this->getBoundingBox().containsPoint(touchPos)) {
+			// 点击效果
+			this->runAction(ScaleTo::create(0.1f, 1.1f));
+			return true;
+		}
+		return false;
+	};
+	// 触摸结束
+	listener->onTouchEnded = [this](Touch* touch, Event* event) {
+		Vec2 touchPos = touch->getLocation();
+		if (this->getBoundingBox().containsPoint(touchPos)) {
+			// 恢复缩放
+			this->runAction(ScaleTo::create(0.1f, 1.0f));
+			// 触发回调
+			if (_clickCb) {
+				_clickCb(this);
+			}
+		}
+	};
+	// 注册监视器
+	_eventDispatcher->addEventListenerWithSceneGraphPriority(listener, this);
 
 	return true;
 }

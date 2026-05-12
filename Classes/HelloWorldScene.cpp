@@ -89,61 +89,6 @@ bool HelloWorld::init()
     /////////////////////////////
     // 3. add your codes below...
 
-    // 添加背景
-    // 上: 170, 121, 66, 255
-    // 下: 148, 33, 146, 255
-
-    // 添加场景卡牌组
-    CardZone handZone;
-    CardZone topZone;
-    CardZone tableZone1;
-    CardZone tableZone2;
-    // 备用牌
-    handZone.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
-    handZone.appendCard(CardModel(CardSuit::HEART, CardPoint::ACE));
-    // 底牌
-    topZone.appendCard(CardModel(CardSuit::CLUB, CardPoint::FOUR));
-    // 主牌
-    tableZone1.appendCard(CardModel(CardSuit::CLUB, CardPoint::KING));
-    tableZone1.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
-    tableZone1.appendCard(CardModel(CardSuit::DIAMOND, CardPoint::THREE));
-    tableZone2.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
-    tableZone2.appendCard(CardModel(CardSuit::CLUB, CardPoint::THREE));
-    tableZone2.appendCard(CardModel(CardSuit::SPADE, CardPoint::TWO));
-    // 测试牌组顶牌点数与花色
-    CCLOG("handZone top: suit=%d point=%d",
-        static_cast<int>(handZone.getTopCard()->getSuit()),
-        static_cast<int>(handZone.getTopCard()->getPoint()));
-    CCLOG("topZone top: suit=%d point=%d",
-        static_cast<int>(topZone.getTopCard()->getSuit()),
-        static_cast<int>(topZone.getTopCard()->getPoint()));
-    CCLOG("tableZone1 top: suit=%d point=%d",
-        static_cast<int>(tableZone1.getTopCard()->getSuit()),
-        static_cast<int>(tableZone1.getTopCard()->getPoint()));
-    CCLOG("tableZone2 top: suit=%d point=%d",
-        static_cast<int>(tableZone2.getTopCard()->getSuit()),
-        static_cast<int>(tableZone2.getTopCard()->getPoint()));
-    // 牌差测试
-    CCLOG("tableZone1 3 and topZone 4 result : %s", topZone.getTopCard()->isAdjacentTo(*tableZone1.getTopCard()) ? "true" : "false");
-
-    // add "HelloWorld" splash screen"
-    auto sprite = Sprite::create("res/card_general.png");
-    if (sprite == nullptr)
-    {
-        problemLoading("'res/card_general.png'");
-    }
-    else
-    {
-        // position the sprite on the center of the screen
-        sprite->setPosition(Vec2(visibleSize.width/2 + origin.x, visibleSize.height/2 + origin.y));
-
-        // add the sprite as a child to this layer
-        this->addChild(sprite, 0);
-    }
-
-    auto spriteNum = Sprite::create("res/number/big_black_2.png");
-    spriteNum->setPosition(Vec2(0, 0));
-    sprite->addChild(spriteNum);
 
     return true;
 }

@@ -4,6 +4,8 @@
 #include "cocos2d.h"
 #include "ZoneView.h"
 #include "Models/GameModel.h"
+#include "Controllers/GameController.h"
+#include "Controllers/CardController.h"
 
 class GameScene : public cocos2d::Scene {
 public:
@@ -20,6 +22,9 @@ private:
 	std::vector<CardView*> tableCards;
 	std::vector<CardView*> handCards;
 	std::vector<CardView*> topCards;
+	// Controller
+	CardController* _cardController;
+	GameController* _gameController;
 };
 
 #endif

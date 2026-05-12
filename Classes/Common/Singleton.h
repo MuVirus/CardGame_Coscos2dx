@@ -6,7 +6,7 @@ class Singleton {
 public:
 	static T& getInstance() {
 		static T instance;
-		return T;
+		return instance;
 	}
 private:
 	Singleton(const Singleton&) = delete;

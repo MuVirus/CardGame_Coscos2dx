@@ -7,10 +7,15 @@
 class GameModel {
 public:
 	GameModel() = default;
+	~GameModel() = default;
+	GameModel(const GameModel&) = delete;
+	GameModel& operator=(const GameModel&) = delete;
+	GameModel(GameModel&&) = default;
+	GameModel& operator=(GameModel&&) = default;
 
-	void setHandZone(const CardZone& zone) { handZone =  zone ; }
-	void setTopZone(const CardZone& zone) { topZone = zone; }
-	void addTableZone(const CardZone& zone) { tableZones.push_back(zone); };
+	void setHandZone(CardZone&& zone) { handZone = std::move(zone); }
+	void setTopZone(CardZone&& zone) { topZone = std::move(zone); }
+	void addTableZone(CardZone&& zone) { tableZones.push_back(std::move(zone)); };
 
 	CardZone& getHandZone() { return handZone; }
 	CardZone& getTopZone() { return topZone; }

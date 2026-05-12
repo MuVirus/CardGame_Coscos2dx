@@ -25,6 +25,9 @@
     <Filter Include="src\Config">
       <UniqueIdentifier>{939b4ca1-8b23-46b2-8838-bb832f352c1a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Commands">
+      <UniqueIdentifier>{8228eb59-b427-47a5-ad33-55a39361b91b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -53,6 +56,18 @@
     </ClCompile>
     <ClCompile Include="..\Classes\Views\ZoneView.cpp">
       <Filter>src\Views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Classes\Views\BgView.cpp">
+      <Filter>src\Views</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Classes\Controllers\CardController.cpp">
+      <Filter>src\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Classes\Controllers\GameController.cpp">
+      <Filter>src\Controllers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Classes\Commands\MoveCardCommand.cpp">
+      <Filter>src\Commands</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -88,6 +103,21 @@
     </ClInclude>
     <ClInclude Include="..\Classes\Config\ImgLocationConfig.h">
       <Filter>src\Config</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Views\BgView.h">
+      <Filter>src\Views</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Controllers\CardController.h">
+      <Filter>src\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Controllers\GameController.h">
+      <Filter>src\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Commands\Command.h">
+      <Filter>src\Commands</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Classes\Commands\MoveCardCommand.h">
+      <Filter>src\Commands</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

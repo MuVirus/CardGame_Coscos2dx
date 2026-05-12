@@ -153,10 +153,14 @@ xcopy "$(ProjectDir)..\Resources" "$(OutDir)\Resources\" /D /E /I /F /Y
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\Classes\AppDelegate.cpp" />
+    <ClCompile Include="..\Classes\Commands\MoveCardCommand.cpp" />
+    <ClCompile Include="..\Classes\Controllers\CardController.cpp" />
+    <ClCompile Include="..\Classes\Controllers\GameController.cpp" />
     <ClCompile Include="..\Classes\HelloWorldScene.cpp" />
     <ClCompile Include="..\Classes\Models\CardModel.cpp" />
     <ClCompile Include="..\Classes\Models\CardZone.cpp" />
     <ClCompile Include="..\Classes\Models\GameModel.cpp" />
+    <ClCompile Include="..\Classes\Views\BgView.cpp" />
     <ClCompile Include="..\Classes\Views\CardView.cpp" />
     <ClCompile Include="..\Classes\Views\GameScene.cpp" />
     <ClCompile Include="..\Classes\Views\ZoneView.cpp" />
@@ -164,12 +168,17 @@ xcopy "$(ProjectDir)..\Resources" "$(OutDir)\Resources\" /D /E /I /F /Y
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\Classes\AppDelegate.h" />
+    <ClInclude Include="..\Classes\Commands\Command.h" />
+    <ClInclude Include="..\Classes\Commands\MoveCardCommand.h" />
     <ClInclude Include="..\Classes\Common\Singleton.h" />
     <ClInclude Include="..\Classes\Config\ImgLocationConfig.h" />
+    <ClInclude Include="..\Classes\Controllers\CardController.h" />
+    <ClInclude Include="..\Classes\Controllers\GameController.h" />
     <ClInclude Include="..\Classes\HelloWorldScene.h" />
     <ClInclude Include="..\Classes\Models\CardModel.h" />
     <ClInclude Include="..\Classes\Models\CardZone.h" />
     <ClInclude Include="..\Classes\Models\GameModel.h" />
+    <ClInclude Include="..\Classes\Views\BgView.h" />
     <ClInclude Include="..\Classes\Views\CardView.h" />
     <ClInclude Include="..\Classes\Views\GameScene.h" />
     <ClInclude Include="..\Classes\Views\ZoneView.h" />

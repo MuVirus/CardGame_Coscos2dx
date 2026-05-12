@@ -13,3 +13,13 @@ bool CardModel::isAdjacentTo(const CardModel& other) {
 	}
 	return false;
 }
+
+std::string getSuitStr(CardSuit suit) {
+	switch (suit) {
+	case CardSuit::HEART:	return "HEART";
+	case CardSuit::DIAMOND:	return "DIAMOND";
+	case CardSuit::CLUB:	return "CLUB";
+	case CardSuit::SPADE:	return "SPADE";
+	default:				return "";
+	}
+}

@@ -2,6 +2,7 @@
 #define _CARD_ZONE_H_
 
 #include <vector>
+#include <memory>
 #include "CardModel.h"
 
 /**
@@ -35,6 +36,8 @@ enum class ZoneType {
 	Top,			// 顶牌	/ 底牌
 };
 
+std::string getZoneTypeStr(ZoneType fromZone);
+
 /**
  * @brief 卡牌堆区, 用于将一堆卡归类
  */
@@ -42,19 +45,44 @@ class CardZone {
 public:
 	CardZone() = default;	// tip: 废弃
 	CardZone(ZoneType type, const CardSlot& slot);
+	CardZone(const CardZone&) = delete;
+	CardZone& operator=(const CardZone&) = delete;
+	CardZone(CardZone&&) = default;
+	CardZone& operator=(CardZone&&) = default;
 public:
-	CardModel* getTopCard();
-	void removeTopCard();
-	void appendCard(const CardModel&);
-	int size();
-	bool isEmpty();
-	void CardZone::setSlot(const CardSlot& slot);
+	/**
+	 * @brief 获取卡牌堆顶部卡牌，只读
+	 * @return CardModel裸指针
+	 */
+	const CardModel* getTopCard() const;
+	/**
+	 * @brief 移除卡牌堆顶部卡牌，并转移所有权
+	 * @return
+	 */
+	std::unique_ptr<CardModel> removeTopCard();
+	/**
+	 * @brief 往卡牌堆添加卡牌
+	 * @param card 
+	 */
+	void appendCard(std::unique_ptr<CardModel> card);
+	void appendCard(CardSuit suit, CardPoint point);
+	/**
+	 * @brief 获取卡牌堆指定位置卡牌, 只读
+	 * @param index 
+	 * @return 
+	 */
+	const CardModel* getCardAt(int index) const { return cards.at(index).get(); }
+
+	// 卡牌槽操作
+	void setSlot(const CardSlot& slot);
 	void setSlot(float x, float y, float angle, float gap);
 	CardSlot& getSlot() { return cardSlot; }
-	CardModel& getCardAt(int index) { return cards.at(index); }
+
+	inline int size() const { return cards.size(); }
+	inline bool isEmpty() const { return cards.empty(); }
 private:
 	ZoneType zoneType;
-	std::vector<CardModel> cards;	// 最后一张牌就是顶部的牌
+	std::vector <std::unique_ptr< CardModel >> cards;	// 最后一张牌就是顶部的牌
 	CardSlot cardSlot;
 };
 
